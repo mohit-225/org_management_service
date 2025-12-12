@@ -114,89 +114,130 @@ Copy code
 ```bash
 git clone https://github.com/<your-username>/organization-management-service.git
 cd organization-management-service
-2. Create and Activate Virtual Environment
-powershell
-Copy code
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-3. Install Dependencies
-powershell
-Copy code
-pip install -r requirements.txt
-4. Configure Environment Variables
-Create a .env file in the project root:
+# Organization Management Service
 
-env
-Copy code
+## Setup Instructions
+
+### 1. Prerequisites
+- Python 3.8+
+- MongoDB
+- Git
+
+### 2. Create and Activate Virtual Environment
+
+Create a virtual environment:
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment:
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+Install all required Python packages:
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root and add the following values:
+```env
 MONGO_URI=mongodb://localhost:27017
 MASTER_DB_NAME=master_db
 JWT_SECRET=supersecretkey
 JWT_ALGORITHM=HS256
-5. Start the Application
-powershell
-Copy code
+```
+
+### 5. Start the Application
+
+Run the FastAPI application using Uvicorn:
+```bash
 uvicorn app.main:app --reload
-6. Open API Documentation
-arduino
-Copy code
+```
+
+### 6. Open API Documentation
+
+Open the Swagger UI in your browser:
+```
 http://127.0.0.1:8000/docs
-Sample API Flow
-Create Organization
-json
-Copy code
+```
+
+## Sample API Flow
+
+### Create Organization
+
+Send the following JSON payload to the create organization endpoint:
+```json
 {
   "organization_name": "MyCompany",
   "email": "admin@mycompany.com",
   "password": "Admin123"
 }
-Admin Login
-json
-Copy code
+```
+
+### Admin Login
+
+Use the admin credentials to log in:
+```json
 {
   "email": "admin@mycompany.com",
   "password": "Admin123"
 }
-The login API returns a JWT access token.
+```
 
-Authorization
-Use the JWT token in Swagger UI or API requests:
+A JWT access token will be returned on successful authentication.
 
-makefile
-Copy code
+### Authorization
+
+Include the JWT token in the request header for protected endpoints:
+```
 Authorization: Bearer <token>
-Security
-Passwords are securely hashed using bcrypt
+```
 
-JWT tokens protect all sensitive endpoints
+## Security
 
-Authorization is enforced via Authorization: Bearer <token>
+- Passwords are securely hashed using bcrypt
+- JWT tokens are used to protect sensitive endpoints
+- Authorization is enforced using the Authorization header
+- Admins can only modify or delete their own organization
 
-Admins can only update or delete their own organization
+## Design Decisions
 
-Design Decisions
-FastAPI was chosen for its performance, async support, and automatic API documentation
+- **FastAPI** was chosen for its high performance and automatic API documentation
+- **MongoDB** supports dynamic collection creation for multi-tenant architectures
+- A **Master Database** pattern centralizes metadata while isolating tenant data
+- **JWT-based authentication** enables stateless and secure access control
+- Clear separation of concerns improves maintainability and scalability
 
-MongoDB enables dynamic collection creation, making it ideal for multi-tenant systems
+## Git Commands (Push Project to GitHub)
 
-A Master Database pattern centralizes metadata while isolating organization-specific data
+Use the following commands to push the project to GitHub:
+```bash
+git init
+git add .
+git commit -m "Initial commit: Organization Management Service"
+git branch -M main
+git remote add origin https://github.com/<your-username>/organization-management-service.git
+git push -u origin main
+```
 
-JWT-based authentication ensures stateless and secure authorization
+Replace `<your-username>` with your GitHub username.
 
-Clear separation of concerns improves maintainability and scalability
+## Notes
 
-The service layer allows easy migration to a fully class-based design if required
+- Organization collections follow the naming pattern `org_<organization_name>`
+- Renaming an organization triggers:
+  - Creation of a new collection
+  - Migration of existing data
+  - Removal of the old collection
 
-Notes
-Organization collections follow the naming convention: org_<organization_name>
+## Author
 
-Renaming an organization triggers:
-
-Creation of a new collection
-
-Migration of existing data
-
-Cleanup of the old collection
-
+Developed as part of a Backend Intern Assignment to demonstrate backend system design, authentication, and multi-tenant architecture principles.
 Author
 Developed as part of a Backend Intern Assignment to demonstrate backend system design, authentication, and multi-tenant architecture principles.
 
