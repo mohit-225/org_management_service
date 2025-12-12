@@ -49,18 +49,30 @@ organization-management-service/
 │
 ├── app/
 │ ├── main.py # Application entry point
+
 │ ├── config.py # Environment configuration
+
 │ ├── db.py # MongoDB connection & helpers
+
 │ ├── utils.py # JWT & password utilities
+
 │ ├── schemas.py # Pydantic request/response models
+
 │ ├── auth.py # Authentication middleware
+
 │ ├── services.py # Business logic
+
 │ └── routers/
+
 │ ├── org.py # Organization APIs
+
 │ └── admin.py # Admin authentication APIs
 │
+
 ├── .env # Environment variables
+
 ├── requirements.txt # Python dependencies
+
 └── README.md
 
 yaml
