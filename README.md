@@ -1,0 +1,190 @@
+# Organization Management Service
+
+A backend service for creating and managing organizations using a **multi-tenant architecture**, built with **FastAPI** and **MongoDB**.  
+Each organization is isolated using its own MongoDB collection, while a **Master Database** maintains global metadata and admin credentials.
+
+---
+
+## Features
+
+- Multi-tenant organization management
+- Dynamic MongoDB collection creation per organization
+- Centralized Master Database for organization metadata
+- Secure admin authentication using JWT
+- Password hashing using bcrypt
+- RESTful APIs with automatic Swagger documentation
+- Modular and clean backend architecture
+
+---
+
+## Tech Stack
+
+- **Backend Framework:** FastAPI (Python)
+- **Database:** MongoDB
+- **Authentication:** JWT (JSON Web Tokens)
+- **Password Security:** bcrypt
+- **Database Driver:** Motor (Async MongoDB Driver)
+- **API Documentation:** Swagger UI
+
+---
+
+## High-Level Architecture
+
+The diagram below represents the overall system design and data flow.
+
+![High Level Architecture](./architecture.png)
+
+### Overview
+
+- Clients interact with the FastAPI backend via REST APIs
+- API requests are routed through controllers to the service layer
+- The Master Database stores organization metadata and admin credentials
+- Each organization has its own dynamically created MongoDB collection, ensuring data isolation
+
+---
+
+## Project Structure
+
+organization-management-service/
+│
+├── app/
+│ ├── main.py # Application entry point
+│ ├── config.py # Environment configuration
+│ ├── db.py # MongoDB connection & helpers
+│ ├── utils.py # JWT & password utilities
+│ ├── schemas.py # Pydantic request/response models
+│ ├── auth.py # Authentication middleware
+│ ├── services.py # Business logic
+│ └── routers/
+│ ├── org.py # Organization APIs
+│ └── admin.py # Admin authentication APIs
+│
+├── .env # Environment variables
+├── requirements.txt # Python dependencies
+└── README.md
+
+yaml
+Copy code
+
+---
+
+## API Endpoints
+
+### Organization APIs
+
+| Method | Endpoint        | Description                              |
+|------:|-----------------|------------------------------------------|
+| POST  | `/org/create`   | Create a new organization                |
+| GET   | `/org/get`      | Get organization details                 |
+| PUT   | `/org/update`   | Update organization and migrate data     |
+| DELETE| `/org/delete`   | Delete organization (admin only)         |
+
+### Admin APIs
+
+| Method | Endpoint        | Description                              |
+|------:|-----------------|------------------------------------------|
+| POST  | `/admin/login`  | Admin login and JWT generation            |
+
+---
+
+## Getting Started (Windows)
+
+### Prerequisites
+
+- Python 3.10 or higher
+- MongoDB (installed locally or via Docker)
+- VS Code
+
+---
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/<your-username>/organization-management-service.git
+cd organization-management-service
+2. Create and Activate Virtual Environment
+powershell
+Copy code
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+3. Install Dependencies
+powershell
+Copy code
+pip install -r requirements.txt
+4. Configure Environment Variables
+Create a .env file in the project root:
+
+env
+Copy code
+MONGO_URI=mongodb://localhost:27017
+MASTER_DB_NAME=master_db
+JWT_SECRET=supersecretkey
+JWT_ALGORITHM=HS256
+5. Start the Application
+powershell
+Copy code
+uvicorn app.main:app --reload
+6. Open API Documentation
+arduino
+Copy code
+http://127.0.0.1:8000/docs
+Sample API Flow
+Create Organization
+json
+Copy code
+{
+  "organization_name": "MyCompany",
+  "email": "admin@mycompany.com",
+  "password": "Admin123"
+}
+Admin Login
+json
+Copy code
+{
+  "email": "admin@mycompany.com",
+  "password": "Admin123"
+}
+The login API returns a JWT access token.
+
+Authorization
+Use the JWT token in Swagger UI or API requests:
+
+makefile
+Copy code
+Authorization: Bearer <token>
+Security
+Passwords are securely hashed using bcrypt
+
+JWT tokens protect all sensitive endpoints
+
+Authorization is enforced via Authorization: Bearer <token>
+
+Admins can only update or delete their own organization
+
+Design Decisions
+FastAPI was chosen for its performance, async support, and automatic API documentation
+
+MongoDB enables dynamic collection creation, making it ideal for multi-tenant systems
+
+A Master Database pattern centralizes metadata while isolating organization-specific data
+
+JWT-based authentication ensures stateless and secure authorization
+
+Clear separation of concerns improves maintainability and scalability
+
+The service layer allows easy migration to a fully class-based design if required
+
+Notes
+Organization collections follow the naming convention: org_<organization_name>
+
+Renaming an organization triggers:
+
+Creation of a new collection
+
+Migration of existing data
+
+Cleanup of the old collection
+
+Author
+Developed as part of a Backend Intern Assignment to demonstrate backend system design, authentication, and multi-tenant architecture principles.
+
